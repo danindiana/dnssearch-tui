@@ -16,7 +16,7 @@ use crate::scanner::{
     LogEntry, LogLevel, ScanConfig, ScanControl, ScanEvent, ScanResult, ScanStats, spawn_scan,
 };
 use crate::wildcard::WildcardProfile;
-use crate::wordlist::{builtin_wordlist, load_wordlist};
+use crate::wordlist::{builtin_wordlist, load_wordlist_with_fallback};
 
 const SPARKLINE_CAPACITY: usize = 64;
 const MAX_LOG_ENTRIES: usize = 500;
@@ -309,7 +309,7 @@ impl App {
         let loaded = if self.demo_mode {
             builtin_wordlist()
         } else {
-            match load_wordlist(&self.wordlist_path) {
+            match load_wordlist_with_fallback(&self.wordlist_path) {
                 Ok(wl) => wl,
                 Err(e) => {
                     self.push_log(

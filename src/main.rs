@@ -1,27 +1,18 @@
 //! dnssearch — Fast async subdomain enumeration tool with an interactive Ratatui TUI.
 
-mod cli;
-mod dns;
-mod domain;
-mod export;
-mod scanner;
-mod tui;
-mod wildcard;
-mod wordlist;
-
 use std::io::IsTerminal;
 use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
 use clap::Parser;
 
-use crate::cli::Cli;
-use crate::dns::{DnsClient, MockDnsServer, parse_resolv_conf, parse_resolvers};
-use crate::domain::normalize_domain;
-use crate::export::{OutputFormat, export_results};
-use crate::scanner::{ScanConfig, ScanEvent, spawn_scan};
-use crate::tui::{App, AppInit, run_tui};
-use crate::wordlist::{builtin_wordlist, load_wordlist};
+use dnssearch::cli::Cli;
+use dnssearch::dns::{DnsClient, MockDnsServer, RecordType, parse_resolv_conf, parse_resolvers};
+use dnssearch::domain::normalize_domain;
+use dnssearch::export::{OutputFormat, export_results};
+use dnssearch::scanner::{ScanConfig, ScanEvent, spawn_scan};
+use dnssearch::tui::{App, AppInit, run_tui};
+use dnssearch::wordlist::{builtin_wordlist, load_wordlist_with_fallback};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -113,7 +104,7 @@ async fn run_plain(
     cli: &Cli,
     domain: String,
     resolvers: Vec<std::net::SocketAddr>,
-    record_types: Vec<dns::RecordType>,
+    record_types: Vec<RecordType>,
     timeout: Duration,
     auto_export: Option<(std::path::PathBuf, OutputFormat)>,
     _demo_server: Option<MockDnsServer>,
@@ -121,7 +112,7 @@ async fn run_plain(
     let loaded = if cli.demo {
         builtin_wordlist()
     } else {
-        match load_wordlist(&cli.wordlist) {
+        match load_wordlist_with_fallback(&cli.wordlist) {
             Ok(wl) => wl,
             Err(e) => {
                 eprintln!("[warn] {e} — using built-in wordlist");

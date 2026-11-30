@@ -343,7 +343,7 @@ fn render_telemetry(frame: &mut Frame, app: &App, area: Rect) {
 fn render_filter_bar(frame: &mut Frame, app: &App, area: Rect) {
     let cols = Layout::default()
         .direction(Direction::Horizontal)
-        .constraints([Constraint::Min(40), Constraint::Length(42)])
+        .constraints([Constraint::Min(50), Constraint::Length(36)])
         .split(area);
 
     let tab_titles: Vec<Line> = RecordFilter::TABS
@@ -357,9 +357,9 @@ fn render_filter_bar(frame: &mut Frame, app: &App, area: Rect) {
                 RecordFilter::Only(rt) => theme::record_color(rt.as_str()),
             };
             Line::from(vec![
-                Span::styled(format!("[{num}]"), Style::default().fg(theme::TEXT_MUTED)),
+                Span::styled(format!("{num}:"), Style::default().fg(theme::TEXT_MUTED)),
                 Span::styled(
-                    format!("{} ", f.label()),
+                    f.label(),
                     Style::default().fg(color).add_modifier(Modifier::BOLD),
                 ),
                 Span::styled(format!("({count})"), Style::default().fg(theme::TEXT_SECONDARY)),
@@ -539,9 +539,9 @@ fn render_results_table(frame: &mut Frame, app: &mut App, area: Rect) {
         rows,
         [
             Constraint::Length(4),
-            Constraint::Percentage(34),
-            Constraint::Length(18),
-            Constraint::Percentage(34),
+            Constraint::Percentage(39),
+            Constraint::Length(19),
+            Constraint::Percentage(29),
             Constraint::Length(7),
         ],
     )

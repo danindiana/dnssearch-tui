@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1106 702" width="1106" height="702">
+  <defs>
+    <linearGradient id="winBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1104" height="700" rx="12" fill="#0d1117" stroke="url(#winBorder)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="1102" height="32" rx="11" fill="#161b22"/>
+  <rect x="2" y="22" width="1102" height="12" fill="#161b22"/>
+  <line x1="2" y1="34" x2="1104" y2="34" stroke="#30363d" stroke-width="1"/>
+  <circle cx="20" cy="18" r="5.5" fill="#f87171"/>
+  <circle cx="38" cy="18" r="5.5" fill="#fbbf24"/>
+  <circle cx="56" cy="18" r="5.5" fill="#34d399"/>
+  <text x="553.0" y="22" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#8b949e">dnssearch — New Scan &amp; Target Configuration Modal</text>
+  <g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13.5" xml:space="preserve">
+    <rect x="16.0" y="42.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="59.0" width="8.4" height="17.3" fill="#141a23"/>
+    <rect x="24.1" y="59.0" width="106.0" height="17.3" fill="#38bdf8"/>
+    <rect x="129.8" y="59.0" width="740.1" height="17.3" fill="#141a23"/>
+    <rect x="869.7" y="59.0" width="97.9" height="17.3" fill="#fbbf24"/>
+    <rect x="967.2" y="59.0" width="8.4" height="17.3" fill="#141a23"/>
+    <rect x="975.3" y="59.0" width="97.9" height="17.3" fill="#38bdf8"/>
+    <rect x="1072.9" y="59.0" width="16.6" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="76.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="93.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="110.0" width="8.4" height="17.3" fill="#141a23"/>
+    <rect x="113.6" y="110.0" width="146.6" height="17.3" fill="#38bdf8"/>
+    <rect x="373.7" y="110.0" width="715.7" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="127.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="144.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="161.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="178.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="195.0" width="16.6" height="17.3" fill="#141a23"/>
+    <rect x="32.3" y="195.0" width="73.5" height="17.3" fill="#1e2c3e"/>
+    <rect x="105.4" y="195.0" width="106.0" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="195.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="195.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="212.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="212.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="212.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="229.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="229.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="229.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="246.0" width="8.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="246.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="246.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="263.0" width="8.4" height="17.3" fill="#141a23"/>
+    <rect x="24.1" y="263.0" width="187.3" height="17.3" fill="#1e2c3e"/>
+    <rect x="211.1" y="263.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="263.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="280.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="280.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="280.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="297.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="297.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="297.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="314.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="314.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="314.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="331.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="331.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="331.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="348.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="348.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="348.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="365.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="365.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="365.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="382.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="382.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="382.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="399.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="399.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="399.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="416.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="416.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="416.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="433.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="433.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="433.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="450.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="450.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="450.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="467.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="467.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="467.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="484.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="484.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="484.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="501.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="501.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="501.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="518.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="211.1" y="518.0" width="683.2" height="17.3" fill="#111721"/>
+    <rect x="894.0" y="518.0" width="195.4" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="535.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="552.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="569.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="586.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="603.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="620.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="637.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="16.0" y="654.0" width="1073.5" height="17.3" fill="#141a23"/>
+    <rect x="24.1" y="671.0" width="57.2" height="17.3" fill="#38bdf8"/>
+    <rect x="146.1" y="671.0" width="41.0" height="17.3" fill="#38bdf8"/>
+    <rect x="268.0" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <rect x="365.6" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <rect x="446.9" y="671.0" width="41.0" height="17.3" fill="#38bdf8"/>
+    <rect x="544.5" y="671.0" width="41.0" height="17.3" fill="#38bdf8"/>
+    <rect x="650.1" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <rect x="747.7" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <rect x="861.5" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <rect x="942.8" y="671.0" width="24.7" height="17.3" fill="#38bdf8"/>
+    <text x="16.0" y="55.0" fill="#384456">╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮</text>
+    <text x="16.0" y="72.0" fill="#384456">│</text>
+    <text x="32.3" y="72.0" fill="#0d1117" font-weight="700">◈ DNSSEARCH</text>
+    <text x="138.0" y="72.0" fill="#64748b">v2.0.0</text>
+    <text x="211.1" y="72.0" fill="#94a3b8">Target:</text>
+    <text x="276.2" y="72.0" fill="#e6edf3" font-weight="700">acme-cloud.io</text>
+    <text x="406.2" y="72.0" fill="#64748b">Resolvers: 3</text>
+    <text x="877.8" y="72.0" fill="#0d1117" font-weight="700">⚠ WILDCARD</text>
+    <text x="983.5" y="72.0" fill="#0d1117" font-weight="700">⠸ SCANNING</text>
+    <text x="1081.0" y="72.0" fill="#384456">│</text>
+    <text x="16.0" y="89.0" fill="#384456">╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="16.0" y="106.0" fill="#384456">╭</text>
+    <text x="32.3" y="106.0" fill="#e6edf3" font-weight="700">Progress</text>
+    <text x="105.4" y="106.0" fill="#384456">─────────────────────────────────╮╭</text>
+    <text x="398.1" y="106.0" fill="#e6edf3" font-weight="700">Throughput (QPS)</text>
+    <text x="536.3" y="106.0" fill="#384456">───────────────────────╮╭</text>
+    <text x="747.7" y="106.0" fill="#e6edf3" font-weight="700">Telemetry</text>
+    <text x="829.0" y="106.0" fill="#384456">───────────────────────────────╮</text>
+    <text x="16.0" y="123.0" fill="#384456">│</text>
+    <text x="24.1" y="123.0" fill="#38bdf8" font-weight="700">███████████</text>
+    <text x="113.6" y="123.0" fill="#0d1117" font-weight="700">87996/129407 (68.0</text>
+    <text x="259.9" y="123.0" fill="#38bdf8" font-weight="700">%)</text>
+    <text x="373.7" y="123.0" fill="#384456">││</text>
+    <text x="422.5" y="123.0" fill="#38bdf8">▂▃▄▄▃▅▆▆▇▆▅▆▇█▇▆▅▅▆▆▅▅▅▆▆▆▅▅▅▆▇▇▆▅▅▆▆</text>
+    <text x="723.3" y="123.0" fill="#384456">││</text>
+    <text x="739.6" y="123.0" fill="#64748b">Hits</text>
+    <text x="780.2" y="123.0" fill="#34d399" font-weight="700">14</text>
+    <text x="820.9" y="123.0" fill="#64748b">WC Filtered</text>
+    <text x="918.4" y="123.0" fill="#fbbf24">24812</text>
+    <text x="983.5" y="123.0" fill="#64748b">Err</text>
+    <text x="1016.0" y="123.0" fill="#f87171">3</text>
+    <text x="1081.0" y="123.0" fill="#384456">│</text>
+    <text x="16.0" y="140.0" fill="#384456">│</text>
+    <text x="373.7" y="140.0" fill="#384456">││</text>
+    <text x="390.0" y="140.0" fill="#38bdf8">▂▄▇██████████████████████████████████████</text>
+    <text x="723.3" y="140.0" fill="#384456">││</text>
+    <text x="739.6" y="140.0" fill="#64748b">Queries</text>
+    <text x="804.6" y="140.0" fill="#94a3b8">527976</text>
+    <text x="877.8" y="140.0" fill="#64748b">NX 63170</text>
+    <text x="1081.0" y="140.0" fill="#384456">│</text>
+    <text x="16.0" y="157.0" fill="#384456">│</text>
+    <text x="24.1" y="157.0" fill="#64748b">Elapsed</text>
+    <text x="89.2" y="157.0" fill="#e6edf3">4m 46s</text>
+    <text x="154.2" y="157.0" fill="#64748b">ETA</text>
+    <text x="186.7" y="157.0" fill="#38bdf8">2m 14s</text>
+    <text x="251.8" y="157.0" fill="#64748b">Workers</text>
+    <text x="316.8" y="157.0" fill="#fbbf24" font-weight="700">64</text>
+    <text x="373.7" y="157.0" fill="#384456">││</text>
+    <text x="390.0" y="157.0" fill="#64748b">Now</text>
+    <text x="422.5" y="157.0" fill="#34d399" font-weight="700">1842/s</text>
+    <text x="487.5" y="157.0" fill="#64748b">Peak</text>
+    <text x="528.2" y="157.0" fill="#e6edf3">2190/s</text>
+    <text x="593.2" y="157.0" fill="#64748b">Avg</text>
+    <text x="625.8" y="157.0" fill="#c084fc">14.6ms</text>
+    <text x="723.3" y="157.0" fill="#384456">││</text>
+    <text x="739.6" y="157.0" fill="#34d399" font-weight="700">A:</text>
+    <text x="755.8" y="157.0" fill="#e6edf3">14</text>
+    <text x="780.2" y="157.0" fill="#2dd4bf" font-weight="700">AAAA:</text>
+    <text x="820.9" y="157.0" fill="#e6edf3">4</text>
+    <text x="837.1" y="157.0" fill="#c084fc" font-weight="700">CNAME:</text>
+    <text x="885.9" y="157.0" fill="#e6edf3">5</text>
+    <text x="902.2" y="157.0" fill="#fbbf24" font-weight="700">TXT:</text>
+    <text x="934.7" y="157.0" fill="#e6edf3">8</text>
+    <text x="951.0" y="157.0" fill="#60a5fa" font-weight="700">MX:</text>
+    <text x="975.3" y="157.0" fill="#e6edf3">1</text>
+    <text x="991.6" y="157.0" fill="#fb923c" font-weight="700">NS:</text>
+    <text x="1016.0" y="157.0" fill="#e6edf3">2</text>
+    <text x="1081.0" y="157.0" fill="#384456">│</text>
+    <text x="16.0" y="174.0" fill="#384456">╰───────────────────────────────────────────╯╰─────────────────────────────────────────╯╰──────────────────────────────────────────╯</text>
+    <text x="16.0" y="191.0" fill="#384456">╭──────────────────────────────────────────────────────────────────────────────────────────────╮╭──────────────────────────────────╮</text>
+    <text x="16.0" y="208.0" fill="#384456">│</text>
+    <text x="32.3" y="208.0" fill="#64748b" font-weight="700">1:</text>
+    <text x="48.5" y="208.0" fill="#38bdf8" font-weight="700">All</text>
+    <text x="72.9" y="208.0" fill="#94a3b8" font-weight="700">(14)</text>
+    <text x="113.6" y="208.0" fill="#384456">│</text>
+    <text x="129.8" y="208.0" fill="#64748b">2:</text>
+    <text x="146.1" y="208.0" fill="#34d399" font-weight="700">A</text>
+    <text x="154.2" y="208.0" fill="#94a3b8">(14)</text>
+    <text x="194.9" y="208.0" fill="#384456">│</text>
+    <text x="211.1" y="208.0" fill="#38bdf8">╭</text>
+    <text x="227.4" y="208.0" fill="#38bdf8" font-weight="700">Configure &amp; Start Scan</text>
+    <text x="414.4" y="208.0" fill="#38bdf8">──────────────────────────────────────────────────────────╮</text>
+    <text x="902.2" y="208.0" fill="#64748b">hosts...  Sort:</text>
+    <text x="1032.2" y="208.0" fill="#38bdf8">Discov</text>
+    <text x="1081.0" y="208.0" fill="#384456">│</text>
+    <text x="16.0" y="225.0" fill="#384456">╰───────────────────────</text>
+    <text x="211.1" y="225.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="225.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="225.0" fill="#384456">───────────────────────╯</text>
+    <text x="16.0" y="242.0" fill="#38bdf8">╭</text>
+    <text x="32.3" y="242.0" fill="#38bdf8" font-weight="700">Discovered Subdomains</text>
+    <text x="211.1" y="242.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="242.0" fill="#38bdf8" font-weight="700">Domain:</text>
+    <text x="324.9" y="242.0" fill="#e6edf3" font-weight="700">acme-cloud.io</text>
+    <text x="430.6" y="242.0" fill="#38bdf8">█</text>
+    <text x="885.9" y="242.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="242.0" fill="#384456">───────────────────────╮</text>
+    <text x="16.0" y="259.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="259.0" fill="#64748b">#</text>
+    <text x="81.0" y="259.0" fill="#38bdf8" font-weight="700">Hostname</text>
+    <text x="211.1" y="259.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="259.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="259.0" fill="#384456">│</text>
+    <text x="16.0" y="276.0" fill="#38bdf8">│</text>
+    <text x="24.1" y="276.0" fill="#e6edf3" font-weight="700">▸</text>
+    <text x="40.4" y="276.0" fill="#64748b" font-weight="700">1</text>
+    <text x="81.0" y="276.0" fill="#e6edf3" font-weight="700">api.acme-cloud.i</text>
+    <text x="211.1" y="276.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="276.0" fill="#94a3b8">Wordlist:</text>
+    <text x="324.9" y="276.0" fill="#e6edf3">names.txt</text>
+    <text x="885.9" y="276.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="276.0" fill="#94a3b8">:57 UTC</text>
+    <text x="1081.0" y="276.0" fill="#384456">│</text>
+    <text x="16.0" y="293.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="293.0" fill="#64748b">2</text>
+    <text x="81.0" y="293.0" fill="#e6edf3" font-weight="700">www.acme-cloud.i</text>
+    <text x="211.1" y="293.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="293.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="293.0" fill="#384456">│</text>
+    <text x="16.0" y="310.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="310.0" fill="#64748b">3</text>
+    <text x="81.0" y="310.0" fill="#e6edf3" font-weight="700">mail.acme-cloud.</text>
+    <text x="211.1" y="310.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="310.0" fill="#94a3b8">Workers:</text>
+    <text x="324.9" y="310.0" fill="#fbbf24">64</text>
+    <text x="885.9" y="310.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="310.0" fill="#384456">│</text>
+    <text x="16.0" y="327.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="327.0" fill="#64748b">4</text>
+    <text x="81.0" y="327.0" fill="#e6edf3" font-weight="700">auth.acme-cloud.</text>
+    <text x="211.1" y="327.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="327.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="327.0" fill="#384456">│</text>
+    <text x="16.0" y="344.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="344.0" fill="#64748b">5</text>
+    <text x="81.0" y="344.0" fill="#e6edf3" font-weight="700">cdn.acme-cloud.i</text>
+    <text x="211.1" y="344.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="344.0" fill="#94a3b8">Records:</text>
+    <text x="333.1" y="344.0" fill="#34d399" font-weight="700">[✓ A]</text>
+    <text x="390.0" y="344.0" fill="#2dd4bf" font-weight="700">[✓ AAAA]</text>
+    <text x="471.3" y="344.0" fill="#c084fc" font-weight="700">[✓ CNAME]</text>
+    <text x="560.7" y="344.0" fill="#fbbf24" font-weight="700">[✓ TXT]</text>
+    <text x="633.9" y="344.0" fill="#60a5fa" font-weight="700">[✓ MX]</text>
+    <text x="698.9" y="344.0" fill="#fb923c" font-weight="700">[✓ NS]</text>
+    <text x="885.9" y="344.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="344.0" fill="#384456">│</text>
+    <text x="16.0" y="361.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="361.0" fill="#64748b">6</text>
+    <text x="81.0" y="361.0" fill="#e6edf3" font-weight="700">staging.acme-clo</text>
+    <text x="211.1" y="361.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="361.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="361.0" fill="#384456">│</text>
+    <text x="16.0" y="378.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="378.0" fill="#64748b">7</text>
+    <text x="81.0" y="378.0" fill="#e6edf3" font-weight="700">vpn.acme-cloud.i</text>
+    <text x="211.1" y="378.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="378.0" fill="#94a3b8">Wildcard:</text>
+    <text x="324.9" y="378.0" fill="#34d399">[✓] Auto-detect &amp; filter wildcard DNS</text>
+    <text x="885.9" y="378.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="378.0" fill="#e6edf3">2e</text>
+    <text x="1081.0" y="378.0" fill="#384456">│</text>
+    <text x="16.0" y="395.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="395.0" fill="#64748b">8</text>
+    <text x="81.0" y="395.0" fill="#e6edf3" font-weight="700">ns1.acme-cloud.i</text>
+    <text x="211.1" y="395.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="395.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="395.0" fill="#384456">│</text>
+    <text x="16.0" y="412.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="412.0" fill="#64748b">9</text>
+    <text x="81.0" y="412.0" fill="#e6edf3" font-weight="700">ns2.acme-cloud.i</text>
+    <text x="211.1" y="412.0" fill="#38bdf8">│</text>
+    <text x="235.5" y="412.0" fill="#64748b">[Tab/↑↓] Field   [←/→ + Space] Toggle   [Enter] Start Scan   [Esc] Close</text>
+    <text x="885.9" y="412.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="412.0" fill="#e6edf3">-cdn.net</text>
+    <text x="1081.0" y="412.0" fill="#384456">│</text>
+    <text x="16.0" y="429.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="429.0" fill="#64748b">10</text>
+    <text x="81.0" y="429.0" fill="#e6edf3" font-weight="700">git.acme-cloud.i</text>
+    <text x="211.1" y="429.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="429.0" fill="#38bdf8">│</text>
+    <text x="1081.0" y="429.0" fill="#384456">│</text>
+    <text x="16.0" y="446.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="446.0" fill="#64748b">11</text>
+    <text x="81.0" y="446.0" fill="#e6edf3" font-weight="700">portal.acme-clou</text>
+    <text x="211.1" y="446.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="446.0" fill="#38bdf8">│</text>
+    <text x="902.2" y="446.0" fill="#e6edf3">region=us-east-1</text>
+    <text x="1081.0" y="446.0" fill="#384456">│</text>
+    <text x="16.0" y="463.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="463.0" fill="#64748b">12</text>
+    <text x="81.0" y="463.0" fill="#e6edf3" font-weight="700">metrics.acme-clo</text>
+    <text x="211.1" y="463.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="463.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="463.0" fill="#e6edf3">4a0</text>
+    <text x="1081.0" y="463.0" fill="#384456">│</text>
+    <text x="16.0" y="480.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="480.0" fill="#64748b">13</text>
+    <text x="81.0" y="480.0" fill="#e6edf3" font-weight="700">status.acme-clou</text>
+    <text x="211.1" y="480.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="480.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="480.0" fill="#384456">───────────────────────╯</text>
+    <text x="16.0" y="497.0" fill="#38bdf8">│</text>
+    <text x="40.4" y="497.0" fill="#64748b">14</text>
+    <text x="81.0" y="497.0" fill="#e6edf3" font-weight="700">admin.acme-cloud</text>
+    <text x="211.1" y="497.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="497.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="497.0" fill="#384456">───────────────────────╮</text>
+    <text x="16.0" y="514.0" fill="#38bdf8">│</text>
+    <text x="211.1" y="514.0" fill="#38bdf8">│</text>
+    <text x="885.9" y="514.0" fill="#38bdf8">│</text>
+    <text x="894.0" y="514.0" fill="#94a3b8">loud.io | 129407</text>
+    <text x="1081.0" y="514.0" fill="#384456">│</text>
+    <text x="16.0" y="531.0" fill="#38bdf8">│</text>
+    <text x="211.1" y="531.0" fill="#38bdf8">╰──────────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="894.0" y="531.0" fill="#94a3b8">.1.1.1:53, 8.8.8.8:53,</text>
+    <text x="1081.0" y="531.0" fill="#384456">│</text>
+    <text x="16.0" y="548.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="548.0" fill="#384456">║│</text>
+    <text x="690.8" y="548.0" fill="#94a3b8">9.9.9.9:53</text>
+    <text x="1081.0" y="548.0" fill="#384456">│</text>
+    <text x="16.0" y="565.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="565.0" fill="#384456">║│</text>
+    <text x="690.8" y="565.0" fill="#64748b">17:17:57</text>
+    <text x="764.0" y="565.0" fill="#38bdf8">ℹ</text>
+    <text x="780.2" y="565.0" fill="#94a3b8">Probing *.acme-cloud.io for wildcard</text>
+    <text x="1081.0" y="565.0" fill="#384456">│</text>
+    <text x="16.0" y="582.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="582.0" fill="#384456">║│</text>
+    <text x="690.8" y="582.0" fill="#94a3b8">DNS records...</text>
+    <text x="1081.0" y="582.0" fill="#384456">│</text>
+    <text x="16.0" y="599.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="599.0" fill="#384456">║│</text>
+    <text x="690.8" y="599.0" fill="#64748b">17:17:57</text>
+    <text x="764.0" y="599.0" fill="#fbbf24">⚠</text>
+    <text x="780.2" y="599.0" fill="#94a3b8">Wildcard detected -&gt; A=[192.0.2.254]</text>
+    <text x="1081.0" y="599.0" fill="#384456">│</text>
+    <text x="16.0" y="616.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="616.0" fill="#384456">║│</text>
+    <text x="690.8" y="616.0" fill="#94a3b8">(auto-filtering)</text>
+    <text x="1081.0" y="616.0" fill="#384456">│</text>
+    <text x="16.0" y="633.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="633.0" fill="#384456">║│</text>
+    <text x="690.8" y="633.0" fill="#64748b">17:17:57</text>
+    <text x="764.0" y="633.0" fill="#38bdf8">ℹ</text>
+    <text x="780.2" y="633.0" fill="#94a3b8">Concurrency adjusted to 64 workers</text>
+    <text x="1081.0" y="633.0" fill="#384456">│</text>
+    <text x="16.0" y="650.0" fill="#38bdf8">│</text>
+    <text x="674.5" y="650.0" fill="#384456">║│</text>
+    <text x="690.8" y="650.0" fill="#64748b">17:17:57</text>
+    <text x="764.0" y="650.0" fill="#34d399">✓</text>
+    <text x="780.2" y="650.0" fill="#94a3b8">Discovered 14 valid hosts (24,812</text>
+    <text x="1081.0" y="650.0" fill="#384456">│</text>
+    <text x="16.0" y="667.0" fill="#38bdf8">╰────────────────────────────────────────────────────────────────────────────────╯</text>
+    <text x="682.7" y="667.0" fill="#384456">╰────────────────────────────────────────────────╯</text>
+    <text x="32.3" y="684.0" fill="#0d1117" font-weight="700">Space</text>
+    <text x="89.2" y="684.0" fill="#94a3b8">Pause</text>
+    <text x="154.2" y="684.0" fill="#0d1117" font-weight="700">+/-</text>
+    <text x="194.9" y="684.0" fill="#94a3b8">Workers</text>
+    <text x="276.2" y="684.0" fill="#0d1117" font-weight="700">/</text>
+    <text x="300.6" y="684.0" fill="#94a3b8">Filter</text>
+    <text x="373.7" y="684.0" fill="#0d1117" font-weight="700">s</text>
+    <text x="398.1" y="684.0" fill="#94a3b8">Sort</text>
+    <text x="455.0" y="684.0" fill="#0d1117" font-weight="700">1-7</text>
+    <text x="495.7" y="684.0" fill="#94a3b8">Type</text>
+    <text x="552.6" y="684.0" fill="#0d1117" font-weight="700">Tab</text>
+    <text x="593.2" y="684.0" fill="#94a3b8">Focus</text>
+    <text x="658.3" y="684.0" fill="#0d1117" font-weight="700">e</text>
+    <text x="682.7" y="684.0" fill="#94a3b8">Export</text>
+    <text x="755.8" y="684.0" fill="#0d1117" font-weight="700">n</text>
+    <text x="780.2" y="684.0" fill="#94a3b8">New Scan</text>
+    <text x="869.7" y="684.0" fill="#0d1117" font-weight="700">?</text>
+    <text x="894.0" y="684.0" fill="#94a3b8">Help</text>
+    <text x="951.0" y="684.0" fill="#0d1117" font-weight="700">q</text>
+    <text x="975.3" y="684.0" fill="#94a3b8">Quit</text>
+  </g>
+</svg>

@@ -32,9 +32,11 @@
 ## Table of Contents
 
 - [Overview](#overview)
+- [Screenshots](#screenshots)
 - [What's New in v2.0.0](#whats-new-in-v200)
 - [Features](#features)
 - [Installation](#installation)
+  - [Quick Install (Single `curl` Command)](#quick-install-single-curl-command)
   - [From Source (Cargo)](#from-source-cargo)
   - [Prebuilt Release Binaries](#prebuilt-release-binaries)
   - [Docker](#docker)
@@ -69,6 +71,41 @@ It combines a fast, zero-`unsafe` asynchronous Tokio DNS engine with an expressi
 
 ---
 
+## Screenshots
+
+### Live Scanning Dashboard
+Real-time progress gauge, QPS throughput sparkline, wildcard auto-filtering badge, sortable results table, full Record Inspector, and Activity Log:
+
+<p align="center">
+  <img src="assets/screenshots/tui-dashboard.png" alt="dnssearch-tui Live Scanning Dashboard" width="100%"/>
+</p>
+
+### Filtered Record View & Inspector
+Filter instantly by record type (`1`–`7`) or live `/` search and inspect wrapped `TXT` (SPF/DMARC), `MX`, `CNAME`, `A`, `AAAA`, and `NS` details side-by-side:
+
+<p align="center">
+  <img src="assets/screenshots/tui-filtered-inspector.png" alt="dnssearch-tui Filtered View and Record Inspector" width="100%"/>
+</p>
+
+### Interactive Export & New Scan Modals
+
+<table>
+  <tr>
+    <td width="50%">
+      <p align="center"><strong>Export Modal (<code>e</code>) — JSON / CSV / TXT</strong></p>
+      <img src="assets/screenshots/tui-export-modal.png" alt="Export Results Modal"/>
+    </td>
+    <td width="50%">
+      <p align="center"><strong>New Scan / Target Config Modal (<code>n</code>)</strong></p>
+      <img src="assets/screenshots/tui-new-scan-modal.png" alt="New Scan Configuration Modal"/>
+    </td>
+  </tr>
+</table>
+
+> Vector SVG sources are also available in [`assets/screenshots/`](assets/screenshots/) and can be regenerated directly from the real Ratatui renderer with `cargo run --example render_screenshots`.
+
+---
+
 ## What's New in v2.0.0
 
 Compared to the original Go `v1.0.1` codebase:
@@ -99,6 +136,23 @@ Compared to the original Go `v1.0.1` codebase:
 ---
 
 ## Installation
+
+### Quick Install (Single `curl` Command)
+
+Install the latest prebuilt release binary and the bundled 129,407-entry `names.txt` wordlist with SHA-256 checksum verification (Linux `x86_64` & macOS Apple Silicon, with automatic Cargo fallback on other platforms):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/danindiana/dnssearch-tui/main/install.sh | sh
+```
+
+Install a specific version or customize the install path:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/danindiana/dnssearch-tui/main/install.sh \
+  | DNSSEARCH_VERSION=v2.0.0 DNSSEARCH_INSTALL_DIR=/usr/local/bin sh
+```
+
+The installer places `dnssearch` in `~/.local/bin` (by default) and `names.txt` in `~/.local/share/dnssearch/names.txt`, which `dnssearch` automatically discovers from any working directory.
 
 ### From Source (Cargo)
 

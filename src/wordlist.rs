@@ -4,7 +4,7 @@
 use std::collections::HashSet;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 
@@ -46,6 +46,39 @@ pub fn load_wordlist(path: &Path) -> Result<LoadedWordlist> {
         lines.push(line.with_context(|| format!("failed reading '{}'", path.display()))?);
     }
     Ok(sanitize_entries(lines, path.display().to_string()))
+}
+
+/// Resolve `path`, checking standard installed share locations when using default `names.txt`.
+pub fn load_wordlist_with_fallback(path: &Path) -> Result<LoadedWordlist> {
+    if path.exists() {
+        return load_wordlist(path);
+    }
+
+    if path == Path::new("names.txt") {
+        let mut candidates: Vec<PathBuf> = Vec::new();
+        if let Ok(exe) = std::env::current_exe()
+            && let Some(dir) = exe.parent()
+        {
+            candidates.push(dir.join("names.txt"));
+            candidates.push(dir.join("../share/dnssearch/names.txt"));
+        }
+        if let Ok(xdg) = std::env::var("XDG_DATA_HOME") {
+            candidates.push(PathBuf::from(xdg).join("dnssearch/names.txt"));
+        }
+        if let Ok(home) = std::env::var("HOME") {
+            candidates.push(PathBuf::from(home).join(".local/share/dnssearch/names.txt"));
+        }
+        candidates.push(PathBuf::from("/usr/local/share/dnssearch/names.txt"));
+        candidates.push(PathBuf::from("/usr/share/dnssearch/names.txt"));
+
+        for candidate in candidates {
+            if candidate.exists() {
+                return load_wordlist(&candidate);
+            }
+        }
+    }
+
+    load_wordlist(path)
 }
 
 pub fn builtin_wordlist() -> LoadedWordlist {
