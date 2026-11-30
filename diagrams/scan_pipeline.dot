@@ -1,0 +1,81 @@
+digraph ScanPipeline {
+    graph [
+        rankdir=TB,
+        bgcolor="#0d1117",
+        fontname="DejaVu Sans",
+        fontcolor="#e6edf3",
+        fontsize=16,
+        pad="0.4",
+        nodesep="0.4",
+        ranksep="0.55",
+        label="Async Subdomain Enumeration & Wildcard Filtering Pipeline",
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        fontcolor="#e6edf3",
+        color="#384456",
+        fillcolor="#141a23",
+        penwidth=1.4,
+        margin="0.18,0.10"
+    ];
+
+    edge [
+        color="#38bdf8",
+        fontname="DejaVu Sans",
+        fontsize=9,
+        fontcolor="#94a3b8",
+        penwidth=1.3,
+        arrowsize=0.8
+    ];
+
+    start [label="Wordlist Stream\n(names.txt / built-in)", shape=oval, fillcolor="#162235", color="#38bdf8"];
+    sanitize [label="Sanitize & Deduplicate\nTrim · Lowercase · Skip # comments · Validate DNS labels"];
+    wc_probe [label="Multi-Probe Wildcard Detection\n3x Cryptographic 16-Byte Random Subdomains\nQuery A, AAAA, CNAME, TXT", fillcolor="#262013", color="#fbbf24"];
+    wc_pool [label="WildcardProfile (Order-Independent)\nBTreeSet<Ipv4Addr>, BTreeSet<Ipv6Addr>\nBTreeSet<CNAME>, BTreeSet<TXT>", fillcolor="#262013", color="#fbbf24"];
+
+    gate [label="Dynamic Concurrency & Control Gate\nPause/Resume (Notify) · Optional QPS Rate Limit\nLive Workers (+ / - via DynamicLimiter)", fillcolor="#0f2922", color="#34d399"];
+
+    subgraph cluster_fanout {
+        label="Per-Subdomain Concurrent Record Fan-Out";
+        color="#38bdf8";
+        style="rounded,dashed";
+        fontcolor="#38bdf8";
+        fontsize=11;
+
+        q_a [label="A\n(IPv4)", fillcolor="#064e3b", color="#34d399"];
+        q_aaaa [label="AAAA\n(IPv6)", fillcolor="#134e4a", color="#2dd4bf"];
+        q_cname [label="CNAME", fillcolor="#3b0764", color="#c084fc"];
+        q_txt [label="TXT", fillcolor="#451a03", color="#fbbf24"];
+        q_mx [label="MX", fillcolor="#172554", color="#60a5fa"];
+        q_ns [label="NS", fillcolor="#431407", color="#fb923c"];
+    }
+
+    filter [label="Wildcard Pool Subset Check\nAll answers in WildcardProfile?", shape=diamond, fillcolor="#262013", color="#fbbf24"];
+    discard [label="Increment wildcards_filtered\nDrop False Positive", fillcolor="#2a1618", color="#f87171"];
+    emit [label="Emit ScanEvent::Result\nUpdate Telemetry Counters & QPS Sparkline", fillcolor="#0f2922", color="#34d399"];
+    export [label="TUI Dashboard / Plain CLI\nJSON · CSV · TXT Export", shape=oval, fillcolor="#221933", color="#c084fc"];
+
+    start -> sanitize -> wc_probe -> wc_pool -> gate;
+    gate -> q_a;
+    gate -> q_aaaa;
+    gate -> q_cname;
+    gate -> q_txt;
+    gate -> q_mx;
+    gate -> q_ns;
+
+    q_a -> filter;
+    q_aaaa -> filter;
+    q_cname -> filter;
+    q_txt -> filter;
+    q_mx -> filter;
+    q_ns -> filter;
+
+    filter -> discard [label="Yes (Wildcard Match)", color="#f87171"];
+    filter -> emit [label="No (Real Record)", color="#34d399"];
+    emit -> export;
+}

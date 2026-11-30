@@ -1,0 +1,97 @@
+digraph Architecture {
+    graph [
+        rankdir=LR,
+        bgcolor="#0d1117",
+        fontname="DejaVu Sans",
+        fontcolor="#e6edf3",
+        fontsize=16,
+        pad="0.4",
+        nodesep="0.45",
+        ranksep="0.75",
+        splines=true,
+        label="dnssearch-tui v2.0.0 — System Architecture",
+        labelloc=t,
+        labeljust=c
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        fontcolor="#e6edf3",
+        color="#384456",
+        fillcolor="#141a23",
+        penwidth=1.4,
+        margin="0.18,0.12"
+    ];
+
+    edge [
+        color="#38bdf8",
+        fontname="DejaVu Sans",
+        fontsize=9,
+        fontcolor="#94a3b8",
+        penwidth=1.3,
+        arrowsize=0.8
+    ];
+
+    subgraph cluster_inputs {
+        label="Inputs & Configuration";
+        color="#38bdf8";
+        style="rounded,dashed";
+        fontcolor="#38bdf8";
+        fontsize=12;
+
+        cli [label="CLI Parser\n(clap derive)\nsrc/cli.rs", fillcolor="#162235", color="#38bdf8"];
+        domain [label="Domain Normalizer\nURL strip · Apex TLD\nsrc/domain.rs"];
+        wordlist [label="Wordlist Loader\nSanitize · Dedup · Built-in\nsrc/wordlist.rs"];
+        resolv [label="Resolver Discovery\n/etc/resolv.conf & --resolvers\nsrc/dns/resolver.rs"];
+    }
+
+    subgraph cluster_engine {
+        label="Async Enumeration Engine (Tokio)";
+        color="#34d399";
+        style="rounded,dashed";
+        fontcolor="#34d399";
+        fontsize=12;
+
+        wildcard [label="Wildcard Detector\n3x Random Hex Probes\nBTreeSet Pool\nsrc/wildcard.rs", fillcolor="#262013", color="#fbbf24"];
+        scanner [label="Scanner Coordinator\nDynamicLimiter · Pause/Resume\nRate Limiter · JoinSet\nsrc/scanner.rs", fillcolor="#0f2922", color="#34d399"];
+        client [label="Async DNS Client\nUDP + TCP Fallback\nTimeout · Retry Rotation\nsrc/dns/resolver.rs", fillcolor="#142438", color="#60a5fa"];
+        wire [label="RFC 1035 Wire Codec\nA · AAAA · CNAME · TXT · MX · NS\nLoop-Safe Decompression\nsrc/dns/wire.rs", fillcolor="#142438", color="#60a5fa"];
+        mock [label="In-Process Mock DNS\n--demo & Integration Tests\nsrc/dns/resolver.rs", fillcolor="#211831", color="#c084fc"];
+    }
+
+    subgraph cluster_outputs {
+        label="Frontends & Export";
+        color="#c084fc";
+        style="rounded,dashed";
+        fontcolor="#c084fc";
+        fontsize=12;
+
+        tui [label="Interactive Ratatui TUI\nGauge · Sparkline · Table\nInspector · Logs · Modals\nsrc/tui/", fillcolor="#221933", color="#c084fc"];
+        plain [label="Plain Streaming CLI\nTTY Auto-Detect / --no-tui\nsrc/main.rs"];
+        exporter [label="Result Exporter\nJSON · CSV · TXT\nsrc/export.rs", fillcolor="#1a261f", color="#34d399"];
+    }
+
+    cli -> domain;
+    cli -> wordlist;
+    cli -> resolv;
+
+    domain -> scanner;
+    wordlist -> scanner;
+    resolv -> client;
+
+    scanner -> wildcard [label="pre-scan"];
+    wildcard -> client [dir=both];
+    scanner -> client [label="parallel lookups"];
+    client -> wire [dir=both, label="encode/decode"];
+    client -> mock [style=dashed, color="#c084fc", label="--demo"];
+
+    scanner -> tui [label="mpsc ScanEvent", color="#c084fc"];
+    tui -> scanner [label="ScanControl\n(pause/+/-/cancel)", style=dashed, color="#fbbf24"];
+    scanner -> plain [label="mpsc ScanEvent"];
+
+    tui -> exporter [label="Modal [e] / -o"];
+    plain -> exporter [label="-o / --format"];
+}

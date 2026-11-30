@@ -1,0 +1,62 @@
+digraph DnsWireFlow {
+    graph [
+        rankdir=LR,
+        bgcolor="#0d1117",
+        fontname="DejaVu Sans",
+        fontcolor="#e6edf3",
+        fontsize=16,
+        pad="0.4",
+        nodesep="0.45",
+        ranksep="0.6",
+        label="RFC 1035 Wire Codec & UDP/TCP Failover Flow",
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        fontcolor="#e6edf3",
+        color="#384456",
+        fillcolor="#141a23",
+        penwidth=1.4,
+        margin="0.18,0.10"
+    ];
+
+    edge [
+        color="#38bdf8",
+        fontname="DejaVu Sans",
+        fontsize=9,
+        fontcolor="#94a3b8",
+        penwidth=1.3,
+        arrowsize=0.8
+    ];
+
+    req [label="lookup(fqdn, qtype)", shape=oval, fillcolor="#162235", color="#38bdf8"];
+    enc [label="encode_query()\nRandom 16-bit TxID\nRD=1 · Label <= 63B\nName <= 255B"];
+    pick [label="Round-Robin Pool\nAtomicUsize % len\nSelect Resolver", fillcolor="#142438", color="#60a5fa"];
+    udp [label="UDP Exchange\nBind ephemeral port\ntokio::time::timeout", fillcolor="#0f2922", color="#34d399"];
+    tc [label="Truncated\n(TC == 1)?", shape=diamond, fillcolor="#262013", color="#fbbf24"];
+    tcp [label="TCP Fallback\n2-Byte Length Prefix\nFull Stream Read", fillcolor="#221933", color="#c084fc"];
+    dec [label="decode_response()\nVerify QR=1 & TxID\nSafe Name Decompression\n(MAX_POINTER_JUMPS = 32)", fillcolor="#142438", color="#60a5fa"];
+    rcode [label="RCODE?", shape=diamond, fillcolor="#262013", color="#fbbf24"];
+
+    ok [label="NOERROR\nReturn Typed Records\n+ RTT Latency", fillcolor="#064e3b", color="#34d399"];
+    nx [label="NXDOMAIN\nStop Immediately\n(No Retry)", fillcolor="#1e293b", color="#94a3b8"];
+    retry [label="Timeout / SERVFAIL\nRetries Remaining?", shape=diamond, fillcolor="#2a1618", color="#f87171"];
+    fail [label="Return DnsError\nIncrement Error Counter", fillcolor="#2a1618", color="#f87171"];
+
+    req -> enc -> pick -> udp;
+    udp -> tc [label="packet ok"];
+    udp -> retry [label="timeout / IO", color="#f87171"];
+    tc -> tcp [label="Yes", color="#c084fc"];
+    tc -> dec [label="No"];
+    tcp -> dec;
+    dec -> rcode;
+    rcode -> ok [label="0", color="#34d399"];
+    rcode -> nx [label="3", color="#94a3b8"];
+    rcode -> retry [label="2 / 5 / other", color="#f87171"];
+    retry -> pick [label="Yes (rotate resolver)", style=dashed, color="#fbbf24"];
+    retry -> fail [label="No", color="#f87171"];
+}

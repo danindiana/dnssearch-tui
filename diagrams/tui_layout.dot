@@ -1,0 +1,99 @@
+digraph TuiLayout {
+    graph [
+        rankdir=TB,
+        bgcolor="#0d1117",
+        fontname="DejaVu Sans",
+        fontcolor="#e6edf3",
+        fontsize=16,
+        pad="0.4",
+        nodesep="0.35",
+        ranksep="0.55",
+        label="Ratatui TUI State & Widget Architecture",
+        labelloc=t
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="DejaVu Sans",
+        fontsize=11,
+        fontcolor="#e6edf3",
+        color="#384456",
+        fillcolor="#141a23",
+        penwidth=1.4,
+        margin="0.16,0.10"
+    ];
+
+    edge [
+        color="#38bdf8",
+        fontname="DejaVu Sans",
+        fontsize=9,
+        fontcolor="#94a3b8",
+        penwidth=1.3,
+        arrowsize=0.8
+    ];
+
+    subgraph cluster_events {
+        label="Event Loop (80ms Tick)";
+        color="#34d399";
+        style="rounded,dashed";
+        fontcolor="#34d399";
+        fontsize=11;
+
+        keys [label="Crossterm Input\nKeyboard & Mouse Wheel"];
+        scan_ev [label="mpsc::UnboundedReceiver\nResult · Progress · Wildcard · Log"];
+        tick [label="UI Tick\nBraille Spinner · Toast TTL"];
+    }
+
+    app [label="App State (src/tui/app.rs)\nresults · filtered_indices · qps_history\nrecord_filter · sort_order · modal · focus", fillcolor="#162235", color="#38bdf8", penwidth=2.0];
+
+    subgraph cluster_widgets {
+        label="Ratatui Frame Layout (src/tui/ui.rs)";
+        color="#c084fc";
+        style="rounded,dashed";
+        fontcolor="#c084fc";
+        fontsize=11;
+
+        header [label="Header Bar (3 rows)\nBrand · Target · Resolvers · Wildcard Pill · Status Spinner", fillcolor="#142438", color="#38bdf8"];
+
+        subgraph cluster_telemetry {
+            label="Telemetry Dashboard (5 rows)";
+            color="#384456";
+            style="rounded";
+            fontcolor="#94a3b8";
+
+            gauge [label="Progress Gauge\nCompleted/Total · ETA · Workers", fillcolor="#0f2922", color="#34d399"];
+            spark [label="QPS Sparkline\nNow · Peak · Avg Latency", fillcolor="#142438", color="#38bdf8"];
+            summary [label="Telemetry Counters\nHits · Wildcards · Queries · A..NS", fillcolor="#262013", color="#fbbf24"];
+        }
+
+        filterbar [label="Filter & Sort Strip (3 rows)\n[1-7] Record Tabs · [/] Incremental Search · [s] Sort", fillcolor="#1a2234", color="#60a5fa"];
+
+        subgraph cluster_workspace {
+            label="Split Main Workspace (Min 8 rows)";
+            color="#384456";
+            style="rounded";
+            fontcolor="#94a3b8";
+
+            table [label="Discovered Hosts Table (62%)\nColored Badges · RTT · Scrollbar", fillcolor="#0f2922", color="#34d399"];
+            inspector [label="Record Inspector (38% Top)\nFull A · AAAA · CNAME · TXT · MX · NS", fillcolor="#221933", color="#c084fc"];
+            logs [label="Activity Log (38% Bottom)\nColor-Coded Live Event Feed", fillcolor="#1e2430", color="#94a3b8"];
+        }
+
+        modals [label="Centered Overlay Modals (Clear + Block)\n[?] Help  |  [e] Export (JSON/CSV/TXT)  |  [n] New Scan Config", fillcolor="#2a1d3a", color="#c084fc"];
+    }
+
+    keys -> app;
+    scan_ev -> app;
+    tick -> app;
+
+    app -> header;
+    app -> gauge;
+    app -> spark;
+    app -> summary;
+    app -> filterbar;
+    app -> table;
+    app -> inspector;
+    app -> logs;
+    app -> modals [style=dashed, color="#c084fc"];
+}
